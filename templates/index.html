@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Texo — Scan once. Read forever.</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+[data-theme="light"]{
+  --bg:#F9F9F9;--surface:#FFFFFF;--surface2:#F2F2F7;
+  --ink:#0A0A0A;--muted:#6E6E73;--faint:#AEAEB2;
+  --border:#E5E5EA;--border2:#C7C7CC;
+  --blue:#0071E3;--blue-bg:#EBF3FE;
+  --green:#34C759;--green-bg:#E9F8EE;
+  --red:#FF3B30;--red-bg:#FFF1F0;
+  --nav-bg:rgba(249,249,249,0.88);
+  --toggle-track:#E5E5EA;
+}
+[data-theme="dark"]{
+  --bg:#000000;--surface:#1C1C1E;--surface2:#2C2C2E;
+  --ink:#FFFFFF;--muted:#8E8E93;--faint:#48484A;
+  --border:#38383A;--border2:#48484A;
+  --blue:#0A84FF;--blue-bg:#0A2540;
+  --green:#30D158;--green-bg:#0A2F1A;
+  --red:#FF453A;--red-bg:#2C0A0A;
+  --nav-bg:rgba(0,0,0,0.88);
+  --toggle-track:#38383A;
+}
+
+html{-webkit-font-smoothing:antialiased;}
+body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;transition:background .3s ease,color .3s ease;}
+
+nav{position:sticky;top:0;z-index:100;height:56px;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;background:var(--nav-bg);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:0.5px solid var(--border);transition:background .3s ease,border-color .3s ease;}
+
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.logo-mark{width:30px;height:30px;background:var(--ink);border-radius:8px;display:flex;align-items:center;justify-content:center;transition:transform .2s ease,background .3s ease;}
+.logo:hover .logo-mark{transform:scale(1.08);}
+.logo-tx{font-size:11px;font-weight:700;color:var(--bg);letter-spacing:.5px;transition:color .3s ease;}
+.logo-name{font-size:15px;font-weight:600;color:var(--ink);letter-spacing:-.4px;transition:color .3s ease;}
+
+.nav-right{display:flex;align-items:center;gap:16px;}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2.5s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.nav-status{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px;}
+
+.theme-btn{display:flex;align-items:center;gap:7px;background:none;border:none;cursor:pointer;padding:4px;}
+.toggle-track{width:40px;height:22px;background:var(--toggle-track);border-radius:11px;position:relative;transition:background .3s ease;}
+.toggle-dot{width:18px;height:18px;background:#fff;border-radius:50%;position:absolute;top:2px;left:2px;transition:transform .3s cubic-bezier(.34,1.56,.64,1);box-shadow:0 1px 3px rgba(0,0,0,.2);}
+[data-theme="dark"] .toggle-dot{transform:translateX(18px);}
+[data-theme="dark"] .toggle-track{background:var(--blue);}
+.ti{font-size:14px;line-height:1;}
+.ti-sun{opacity:1;}
+.ti-moon{opacity:.4;}
+[data-theme="dark"] .ti-sun{opacity:.4;}
+[data-theme="dark"] .ti-moon{opacity:1;}
+
+main{flex:1;padding:2.5rem 1.5rem;max-width:860px;margin:0 auto;width:100%;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.fade-up{animation:fadeUp .45s cubic-bezier(.25,.46,.45,.94) both;}
+
+.hero{text-align:center;padding:2rem 0 3rem;}
+.hero-chip{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--surface2);border-radius:20px;padding:4px 12px;margin-bottom:1.25rem;transition:background .3s ease;}
+.hero-chip-dot{width:5px;height:5px;border-radius:50%;background:var(--blue);}
+.hero-h1{font-size:44px;font-weight:600;letter-spacing:-1.8px;line-height:1.08;margin-bottom:1rem;transition:color .3s ease;}
+.hero-h1 em{font-style:normal;color:var(--blue);}
+.hero-sub{font-size:15px;color:var(--muted);line-height:1.65;max-width:400px;margin:0 auto;}
+
+.notice{display:inline-flex;align-items:center;gap:7px;margin-top:1rem;font-size:12px;color:var(--muted);background:var(--surface2);border-radius:8px;padding:6px 12px;transition:background .3s ease;}
+.notice svg{width:13px;height:13px;stroke:var(--muted);fill:none;flex-shrink:0;}
+
+.drop{background:var(--surface);border:1.5px dashed var(--border2);border-radius:20px;padding:3.5rem 2rem;text-align:center;cursor:pointer;transition:all .25s ease;position:relative;overflow:hidden;}
+.drop::after{content:'';position:absolute;inset:0;background:var(--blue-bg);opacity:0;transition:opacity .25s ease;pointer-events:none;}
+.drop:hover,.drop.over{border-color:var(--blue);border-style:solid;transform:translateY(-2px);}
+.drop:hover::after,.drop.over::after{opacity:1;}
+.drop>*{position:relative;z-index:1;}
+
+.drop-icon{width:60px;height:60px;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;transition:all .3s ease;}
+.drop:hover .drop-icon{background:var(--blue-bg);transform:scale(1.1);}
+.drop-icon svg{width:24px;height:24px;stroke:var(--muted);fill:none;stroke-width:1.5;transition:stroke .25s ease;}
+.drop:hover .drop-icon svg{stroke:var(--blue);}
+.drop-h{font-size:17px;font-weight:500;letter-spacing:-.3px;margin-bottom:6px;}
+.drop-sub{font-size:14px;color:var(--muted);margin-bottom:1.5rem;}
+.drop-sub b{color:var(--blue);font-weight:500;}
+
+.pick{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border:none;border-radius:980px;padding:.7rem 1.5rem;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;transition:all .2s ease;}
+.pick:hover{opacity:.85;transform:scale(1.02);}
+.pick:active{transform:scale(.97);}
+.pick svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;}
+
+.pills{display:flex;gap:6px;justify-content:center;margin-top:1.25rem;flex-wrap:wrap;}
+.pill{font-size:10px;font-weight:600;letter-spacing:.05em;color:var(--faint);background:var(--surface2);border-radius:6px;padding:3px 8px;transition:background .3s ease;}
+
+.err-box{display:none;align-items:flex-start;gap:10px;background:var(--red-bg);border:.5px solid var(--red);border-radius:12px;padding:.9rem 1.1rem;margin-top:1rem;}
+.err-box.show{display:flex;animation:fadeUp .3s ease;}
+.err-box svg{width:16px;height:16px;stroke:var(--red);fill:none;flex-shrink:0;margin-top:1px;}
+.err-msg{font-size:13px;color:var(--red);line-height:1.45;}
+
+/* PROCESSING */
+.proc{display:none;background:var(--surface);border-radius:20px;border:.5px solid var(--border);overflow:hidden;transition:background .3s ease,border-color .3s ease;}
+.proc.show{display:block;animation:fadeUp .4s ease;}
+
+.proc-top{padding:2.5rem 2.5rem 2rem;}
+.steps{display:flex;align-items:center;justify-content:center;margin-bottom:2.5rem;}
+.step{display:flex;flex-direction:column;align-items:center;gap:7px;}
+.step-line{width:52px;height:1px;background:var(--border2);transition:background .6s ease;}
+.step-line.done{background:var(--green);}
+.step-dot{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--border2);background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--faint);transition:all .4s cubic-bezier(.34,1.56,.64,1);}
+.step-dot.active{border-color:var(--blue);color:var(--blue);background:var(--blue-bg);box-shadow:0 0 0 4px rgba(0,113,227,.1);}
+.step-dot.done{border-color:var(--green);background:var(--green);color:#fff;border-width:0;}
+.step-lbl{font-size:10px;font-weight:500;color:var(--faint);letter-spacing:.02em;transition:color .3s ease;}
+.step-lbl.active{color:var(--blue);}
+.step-lbl.done{color:var(--green);}
+
+.proc-file{display:inline-flex;align-items:center;gap:12px;background:var(--surface2);border-radius:12px;padding:.8rem 1.2rem;margin-bottom:2rem;transition:background .3s ease;}
+.proc-thumb{width:34px;height:42px;background:var(--blue-bg);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.proc-thumb svg{width:16px;height:16px;stroke:var(--blue);fill:none;}
+.proc-fname{font-size:13px;font-weight:500;color:var(--ink);}
+.proc-fsize{font-size:11px;color:var(--muted);margin-top:2px;}
+
+.prog-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.prog-status{font-size:13px;color:var(--muted);}
+.prog-num{font-size:13px;font-weight:600;color:var(--ink);}
+.prog-track{height:3px;background:var(--surface2);border-radius:10px;overflow:hidden;}
+.prog-fill{height:100%;background:var(--ink);border-radius:10px;width:0%;transition:width .7s cubic-bezier(.25,.46,.45,.94);}
+
+/* FACT TICKER */
+.fact-zone{border-top:.5px solid var(--border);padding:1.25rem 2.5rem;min-height:90px;display:flex;flex-direction:column;justify-content:center;transition:border-color .3s ease;}
+.fact-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);margin-bottom:8px;}
+.fact-text{font-size:14px;color:var(--muted);line-height:1.6;font-weight:400;transition:opacity .4s ease;}
+.fact-text.fade{opacity:0;}
+
+.lang-pill{display:none;align-items:center;gap:7px;margin-top:1rem;padding:.55rem 1rem;background:var(--green-bg);border-radius:980px;width:fit-content;margin-left:auto;margin-right:auto;}
+.lang-pill.show{display:flex;animation:fadeUp .3s ease;}
+.lang-pill svg{width:13px;height:13px;stroke:var(--green);fill:none;}
+.lang-pill span{font-size:12px;font-weight:500;color:var(--green);}
+
+/* RESULTS */
+.results{display:none;}
+.results.show{display:block;animation:fadeUp .4s ease;}
+.res-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.25rem;gap:.75rem;flex-wrap:wrap;}
+.res-name{font-size:18px;font-weight:600;letter-spacing:-.4px;}
+.res-meta{font-size:12px;color:var(--muted);margin-top:4px;}
+.res-btns{display:flex;gap:8px;flex-wrap:wrap;}
+
+.btn{display:inline-flex;align-items:center;gap:7px;padding:.5rem 1rem;font-size:12px;font-weight:500;font-family:inherit;border-radius:980px;border:1px solid var(--border2);background:var(--surface);color:var(--ink);cursor:pointer;transition:all .2s ease;}
+.btn:hover{border-color:var(--ink);background:var(--ink);color:var(--bg);}
+.btn:active{transform:scale(.97);}
+.btn svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;}
+.btn.primary:hover{background:#005EC4;border-color:#005EC4;}
+
+.seg{display:flex;background:var(--surface2);border-radius:980px;padding:3px;width:fit-content;margin-bottom:1rem;transition:background .3s ease;}
+.seg-btn{padding:.38rem 1rem;font-size:12px;font-weight:500;font-family:inherit;border:none;background:transparent;color:var(--muted);cursor:pointer;border-radius:980px;transition:all .2s ease;}
+.seg-btn.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1);}
+
+.out-card{background:var(--surface);border-radius:16px;border:.5px solid var(--border);overflow:hidden;transition:background .3s ease,border-color .3s ease;}
+.out-head{padding:.8rem 1.2rem;border-bottom:.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--surface2);transition:background .3s ease;}
+.out-lbl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);}
+.out-badge{font-size:10px;padding:3px 9px;border-radius:20px;font-weight:600;background:var(--green-bg);color:var(--green);}
+.out-body{height:560px;overflow-y:auto;padding:1.5rem;}
+.out-body::-webkit-scrollbar{width:3px;}
+.out-body::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+#out-text{font-family:'SF Mono','Courier New',monospace;font-size:12.5px;line-height:1.9;color:var(--ink);white-space:pre-wrap;word-break:break-word;transition:color .3s ease;}
+#out-raw{width:100%;height:100%;border:none;outline:none;resize:none;font-family:'SF Mono','Courier New',monospace;font-size:12px;line-height:1.8;color:var(--ink);background:transparent;display:none;}
+
+.toast-zone{position:fixed;bottom:1.75rem;left:50%;transform:translateX(-50%);z-index:999;pointer-events:none;}
+.toast{background:var(--ink);color:var(--bg);padding:.6rem 1.2rem;border-radius:980px;font-size:12px;font-weight:500;white-space:nowrap;opacity:0;transform:translateY(10px);transition:all .3s cubic-bezier(.34,1.56,.64,1);}
+.toast.show{opacity:1;transform:translateY(0);}
+
+footer{padding:1.25rem 2rem;border-top:.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;transition:border-color .3s ease;}
+.footer-left{font-size:11px;color:var(--faint);}
+.footer-right{display:flex;align-items:center;gap:1rem;}
+.footer-link{font-size:11px;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:5px;transition:color .2s ease;}
+.footer-link:hover{color:var(--ink);}
+.footer-link svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;}
+
+input[type="file"]{display:none;}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#">
+    <div class="logo-mark"><span class="logo-tx">TX</span></div>
+    <span class="logo-name">texo</span>
+  </a>
+  <div class="nav-right">
+    <div class="nav-status">
+      <div class="nav-dot"></div>
+      <span id="nav-status">Ready</span>
+    </div>
+    <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">
+      <span class="ti ti-sun">☀️</span>
+      <div class="toggle-track"><div class="toggle-dot"></div></div>
+      <span class="ti ti-moon">🌙</span>
+    </button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- UPLOAD -->
+  <div id="upload-view">
+    <div class="hero fade-up">
+      <div class="hero-chip"><div class="hero-chip-dot"></div>Texo AI</div>
+      <h1 class="hero-h1">Scan once.<br><em>Read forever.</em></h1>
+      <p class="hero-sub">Drop any PDF or image. Get clean, structured text — tables, numbers, any language.</p>
+      <div class="notice">
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        First scan may take 1–3 minutes. Worth the wait.
+      </div>
+    </div>
+
+    <div class="drop fade-up" id="drop" style="animation-delay:.1s">
+      <div class="drop-icon">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+        </svg>
+      </div>
+      <div class="drop-h">Drop your file here</div>
+      <div class="drop-sub">or <b>browse from your device</b></div>
+      <button class="pick" id="pick-btn">
+        <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        Choose file
+      </button>
+      <div class="pills">
+        <span class="pill">PDF</span><span class="pill">JPG</span><span class="pill">PNG</span><span class="pill">WEBP</span><span class="pill">TIFF</span>
+      </div>
+    </div>
+
+    <div class="err-box" id="err-box">
+      <svg viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
+      <div class="err-msg" id="err-msg"></div>
+    </div>
+  </div>
+
+  <!-- PROCESSING -->
+  <div class="proc" id="proc-view">
+    <div class="proc-top">
+      <div class="steps">
+        <div class="step"><div class="step-dot" id="d1">1</div><div class="step-lbl" id="l1">Upload</div></div>
+        <div class="step-line" id="ln1"></div>
+        <div class="step"><div class="step-dot" id="d2">2</div><div class="step-lbl" id="l2">Scan</div></div>
+        <div class="step-line" id="ln2"></div>
+        <div class="step"><div class="step-dot" id="d3">3</div><div class="step-lbl" id="l3">Extract</div></div>
+        <div class="step-line" id="ln3"></div>
+        <div class="step"><div class="step-dot" id="d4">4</div><div class="step-lbl" id="l4">Done</div></div>
+      </div>
+
+      <div class="proc-file">
+        <div class="proc-thumb">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+        </div>
+        <div>
+          <div class="proc-fname" id="proc-fname">document.pdf</div>
+          <div class="proc-fsize" id="proc-fsize"></div>
+        </div>
+      </div>
+
+      <div class="prog-row">
+        <span class="prog-status" id="prog-status">Starting…</span>
+        <span class="prog-num" id="prog-num">0%</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+
+      <div class="lang-pill" id="lang-pill">
+        <svg viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 21l5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 016-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 01-3.827-5.802"/></svg>
+        <span id="lang-text">Detected: English</span>
+      </div>
+    </div>
+
+    <!-- FACT TICKER -->
+    <div class="fact-zone">
+      <div class="fact-label">While you wait</div>
+      <div class="fact-text" id="fact-text">Loading…</div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="results" id="res-view">
+    <div class="res-top">
+      <div>
+        <div class="res-name" id="res-name"></div>
+        <div class="res-meta" id="res-meta"></div>
+      </div>
+      <div class="res-btns">
+        <button class="btn" onclick="newFile()">
+          <svg viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>New file
+        </button>
+        <button class="btn" onclick="doCopy()">
+          <svg viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>Copy
+        </button>
+        <button class="btn primary" onclick="doDownload()">
+          <svg viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>Download
+        </button>
+      </div>
+    </div>
+
+    <div class="seg">
+      <button class="seg-btn on" onclick="setView('clean')" id="vb-clean">Formatted</button>
+      <button class="seg-btn" onclick="setView('raw')" id="vb-raw">Raw</button>
+    </div>
+
+    <div class="out-card">
+      <div class="out-head">
+        <span class="out-lbl" id="out-lbl">Extracted text</span>
+        <span class="out-badge">Texo AI</span>
+      </div>
+      <div class="out-body">
+        <pre id="out-text"></pre>
+        <textarea id="out-raw" spellcheck="false"></textarea>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-left">© 2026 Texo Labs</div>
+  <div class="footer-right">
+    <a class="footer-link" href="https://github.com/hilalfmusa" target="_blank">
+      <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+      github.com/hilalfmusa
+    </a>
+    <span class="footer-link" style="cursor:default;">Processing is local · Nothing stored</span>
+  </div>
+</footer>
+
+<input type="file" id="file-input" accept=".pdf,.jpg,.jpeg,.png,.webp,.tiff,.bmp">
+<div class="toast-zone"><div class="toast" id="toast"></div></div>
+
+<script>
+'use strict';
+
+const FACTS = [
+  "The first OCR machine was built in 1914 — it converted text to telegraph signals for the blind.",
+  "A single scanned page contains around 3,000 individual characters. Texo reads them all at once.",
+  "The word 'document' comes from the Latin 'docere' — meaning to teach.",
+  "OCR was first used commercially by the post office to automatically sort mail by zip code.",
+  "If you printed all the text on the internet, it would take roughly 305 billion pages.",
+  "The average person reads 238 words per minute. Texo processes thousands per second.",
+  "\"Patience is not the ability to wait, but how you act while you're waiting.\" — Joyce Meyer",
+  "Tesseract, the engine powering Texo, was originally developed by HP in the 1980s.",
+  "Arabic is written right to left. Texo handles that — and 100 other scripts — without breaking a sweat.",
+  "The oldest known written document is a Sumerian clay tablet from around 3100 BC.",
+  "Google sponsored Tesseract's development for 10 years — then opened it to the world for free.",
+  "\"The secret of getting ahead is getting started.\" — Mark Twain",
+  "A PDF can contain invisible text layers. Texo ignores the invisible and extracts the real.",
+  "Every language uses a different character set. Hindi alone has 46 primary characters.",
+  "The Rosetta Stone was essentially the world's first OCR challenge — solved by humans in 1799.",
+  "Fun fact: the @ symbol was nearly forgotten until email gave it a second life in 1971.",
+  "Chinese has over 50,000 characters. Texo can read them all.",
+  "\"Good things take time. Great things take a little longer.\" — Unknown",
+  "The fastest human typist ever recorded hit 216 words per minute. Texo types zero — it just reads.",
+  "Braille was invented in 1824 by a 15-year-old named Louis Braille after he lost his sight.",
+];
+
+let factIndex = Math.floor(Math.random() * FACTS.length);
+let factTimer = null;
+
+function startFacts() {
+  const el = document.getElementById('fact-text');
+  el.textContent = FACTS[factIndex];
+  factTimer = setInterval(() => {
+    el.classList.add('fade');
+    setTimeout(() => {
+      factIndex = (factIndex + 1) % FACTS.length;
+      el.textContent = FACTS[factIndex];
+      el.classList.remove('fade');
+    }, 400);
+  }, 5000);
+}
+
+function stopFacts() { clearInterval(factTimer); }
+
+// Theme
+const saved = localStorage.getItem('texo-theme') || 'light';
+document.documentElement.setAttribute('data-theme', saved);
+
+function toggleTheme() {
+  const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('texo-theme', next);
+}
+
+const fi = document.getElementById('file-input');
+const drop = document.getElementById('drop');
+
+document.getElementById('pick-btn').addEventListener('click', e => { e.stopPropagation(); fi.click(); });
+drop.addEventListener('click', () => fi.click());
+fi.addEventListener('change', e => { if(e.target.files[0]) process(e.target.files[0]); });
+drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
+drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+drop.addEventListener('drop', e => {
+  e.preventDefault(); drop.classList.remove('over');
+  if(e.dataTransfer.files[0]) process(e.dataTransfer.files[0]);
+});
+
+let fileName='', fullText='', view='clean', timer=null;
+
+function showView(v) {
+  document.getElementById('upload-view').style.display = v==='upload' ? 'block' : 'none';
+  const proc = document.getElementById('proc-view');
+  const res = document.getElementById('res-view');
+  if(v==='proc') { proc.style.display='block'; proc.classList.add('show'); res.style.display='none'; }
+  else if(v==='res') { proc.style.display='none'; res.style.display='block'; res.classList.add('show'); }
+  else { proc.style.display='none'; res.style.display='none'; }
+}
+
+function setStep(n) {
+  for(let i=1;i<=4;i++) {
+    const d=document.getElementById('d'+i), l=document.getElementById('l'+i);
+    if(i<n){d.className='step-dot done';d.textContent='✓';l.className='step-lbl done';}
+    else if(i===n){d.className='step-dot active';d.textContent=i;l.className='step-lbl active';}
+    else{d.className='step-dot';d.textContent=i;l.className='step-lbl';}
+    if(i<4) document.getElementById('ln'+i).className='step-line'+(i<n?' done':'');
+  }
+}
+
+function setProgress(pct, status) {
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-num').textContent=Math.round(pct)+'%';
+  if(status) document.getElementById('prog-status').textContent=status;
+}
+
+function startTimer() {
+  let p=8; setStep(2); setProgress(8,'Reading your document…');
+  timer = setInterval(()=>{
+    if(p<88){
+      p+=0.35;
+      if(p<25) setProgress(p,'Scanning pages…');
+      else if(p<50) setProgress(p,'Detecting tables…');
+      else if(p<70) setProgress(p,'Extracting text…');
+      else setProgress(p,'Almost there…');
+    }
+  }, 800);
+}
+
+function stopTimer() { clearInterval(timer); setStep(4); setProgress(100,'Done'); }
+
+function bytes(b) {
+  if(b<1024) return b+'B';
+  if(b<1048576) return (b/1024).toFixed(1)+'KB';
+  return (b/1048576).toFixed(1)+'MB';
+}
+
+function cleanText(raw) {
+  return raw
+    .replace(/^#{1,6}\s+/gm,'')
+    .replace(/\*\*(.*?)\*\*/g,'$1')
+    .replace(/\*(.*?)\*/g,'$1')
+    .replace(/^[-*]\s+/gm,'• ')
+    .replace(/<!--.*?-->/gs,'')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g,'$1')
+    .replace(/%(?=\s*\d)/g,'₹')
+    .replace(/(?<![0-9])Z(?=\s*[\d,])/g,'₹')
+    .replace(/€(?=\s*[\d,])/g,'₹')
+    .replace(/き/g,'₹')
+    .replace(/\n{3,}/g,'\n\n')
+    .trim();
+}
+
+function detectLangs(text) {
+  const langs=[];
+  if(/[a-zA-Z]/.test(text)) langs.push('English');
+  if(/[\u0900-\u097F]/.test(text)) langs.push('Hindi');
+  if(/[\u0600-\u06FF]/.test(text)) langs.push('Arabic');
+  if(/[\u4e00-\u9fff]/.test(text)) langs.push('Chinese');
+  if(/[\u0400-\u04FF]/.test(text)) langs.push('Russian');
+  if(/[\u3040-\u309F\u30A0-\u30FF]/.test(text)) langs.push('Japanese');
+  if(/[\uAC00-\uD7AF]/.test(text)) langs.push('Korean');
+  return langs.length ? langs : ['English'];
+}
+
+async function process(file) {
+  document.getElementById('err-box').classList.remove('show');
+  document.getElementById('lang-pill').classList.remove('show');
+  fileName=file.name; fullText='';
+
+  showView('proc');
+  document.getElementById('proc-fname').textContent=file.name;
+  document.getElementById('proc-fsize').textContent=bytes(file.size);
+  document.getElementById('nav-status').textContent='Processing…';
+  setStep(1); setProgress(4,'Uploading…');
+  startTimer();
+  startFacts();
+
+  const fd=new FormData(); fd.append('file',file);
+  try {
+    const res=await fetch('/process',{method:'POST',body:fd});
+    const data=await res.json();
+    stopTimer(); stopFacts();
+    if(data.error){showErr(data.error);return;}
+
+    const raw=data.full_markdown||(data.pages&&data.pages[0]&&data.pages[0].text)||'';
+    fullText=cleanText(raw);
+
+    const langs=detectLangs(raw);
+    document.getElementById('lang-text').textContent='Detected: '+langs.join(' · ');
+    document.getElementById('lang-pill').classList.add('show');
+
+    document.getElementById('res-name').textContent=fileName;
+    document.getElementById('res-meta').textContent=(data.total_pages||1)+' page'+(data.total_pages>1?'s':'')+' · '+langs.join(', ')+' · Texo AI';
+    document.getElementById('out-text').textContent=fullText;
+    document.getElementById('out-raw').value=raw;
+    document.getElementById('nav-status').textContent='Ready';
+
+    setTimeout(()=>showView('res'), 700);
+  } catch(e) { stopTimer(); stopFacts(); showErr('Something went wrong — '+e.message); }
+}
+
+function setView(v) {
+  view=v;
+  document.getElementById('vb-clean').className='seg-btn'+(v==='clean'?' on':'');
+  document.getElementById('vb-raw').className='seg-btn'+(v==='raw'?' on':'');
+  document.getElementById('out-text').style.display=v==='clean'?'block':'none';
+  document.getElementById('out-raw').style.display=v==='raw'?'block':'none';
+  document.getElementById('out-lbl').textContent=v==='clean'?'Extracted text':'Raw output';
+}
+
+function doCopy(){
+  const t=view==='raw'?document.getElementById('out-raw').value:fullText;
+  navigator.clipboard.writeText(t).then(()=>toast('Copied'));
+}
+
+function doDownload(){
+  const blob=new Blob([fullText],{type:'text/plain'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=fileName.replace(/\.[^.]+$/,'')+'_texo.txt';
+  a.click(); toast('Downloaded');
+}
+
+function newFile(){
+  fi.value=''; fullText=''; fileName='';
+  document.getElementById('out-text').textContent='';
+  document.getElementById('out-raw').value='';
+  document.getElementById('err-box').classList.remove('show');
+  document.getElementById('lang-pill').classList.remove('show');
+  document.getElementById('nav-status').textContent='Ready';
+  showView('upload');
+}
+
+function showErr(msg){
+  document.getElementById('err-msg').textContent=msg;
+  document.getElementById('err-box').classList.add('show');
+  document.getElementById('nav-status').textContent='Ready';
+  showView('upload');
+}
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2000);
+}
+
+showView('upload');
+document.getElementById('nav-status').textContent=navigator.hardwareConcurrency+' cores · Local';
+</script>
+</body>
+</html>
