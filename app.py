@@ -86,7 +86,7 @@ def process():
 
 if __name__ == '__main__':
     print("=" * 50)
-    print("  ClarityScan v2.0 — Powered by Docling")
+    print("  Texo v1.0 — Powered by Docling")
     print("  Open: http://localhost:5000")
     print("=" * 50)
     app.run(debug=False, port=5000)
