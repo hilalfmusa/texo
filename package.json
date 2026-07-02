@@ -1,0 +1,25 @@
+{
+  "name": "clarityscan",
+  "version": "1.0.0",
+  "description": "Texo is a free, open source document scanner that extracts clean, structured text from any PDF or image — tables, numbers, and all. No ads. No account. Your files never leave your device.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hilalfmusa/texo.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/hilalfmusa/texo/issues"
+  },
+  "homepage": "https://github.com/hilalfmusa/texo#readme",
+  "dependencies": {
+    "@capacitor/android": "^8.4.1",
+    "@capacitor/core": "^8.4.1"
+  }
+}

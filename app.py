@@ -89,5 +89,5 @@ if __name__ == '__main__':
     print("  Texo v1.0 — Powered by Docling")
     print("  Open: http://localhost:5000")
     print("=" * 50)
-    app.run(debug=False, port=5000)
+    app.run(debug=False, port=7860, host="0.0.0.0")
     

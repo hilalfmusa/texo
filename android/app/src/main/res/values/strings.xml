@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">texo</string>
+    <string name="title_activity_main">texo</string>
+    <string name="package_name">com.texolabs.texo</string>
+    <string name="custom_url_scheme">com.texolabs.texo</string>
+</resources>
