@@ -1,3 +1,13 @@
+---
+title: Texo
+emoji: ??
+colorFrom: blue
+colorTo: gray
+sdk: docker
+pinned: false
+---
+
+<<<<<<< HEAD
 # Texo
 ### Scan once. Read forever.
 
@@ -71,3 +81,17 @@ Free to use, share, and modify. Credit appreciated but not required.
 ---
 
 *Built by Texo Labs · github.com/hilalfmusa*
+=======
+---
+title: Texo
+emoji: 🏆
+colorFrom: indigo
+colorTo: indigo
+sdk: docker
+pinned: false
+license: mit
+short_description: Scan once. Read forever. Free OCR app
+---
+
+Check out the configuration reference at https://huggingface.co/docs/hub/spaces-config-reference
+>>>>>>> c1c70318c851cfe315dcbceb902fd26b9f98ce74
