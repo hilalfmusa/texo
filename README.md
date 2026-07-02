@@ -1,5 +1,14 @@
 ---
 title: Texo
+emoji: ??
+colorFrom: blue
+colorTo: gray
+sdk: docker
+pinned: false
+---
+
+---
+title: Texo
 emoji: T
 colorFrom: blue
 colorTo: gray
