@@ -1,0 +1,6 @@
+flask
+docling
+pytesseract
+pillow
+pdf2image
+rapidocr-onnxruntime
