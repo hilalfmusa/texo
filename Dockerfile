@@ -5,6 +5,7 @@ WORKDIR /app
 RUN apt-get update && apt-get install -y \
     tesseract-ocr \
     tesseract-ocr-hin \
+    tesseract-ocr-mal \
     tesseract-ocr-ara \
     tesseract-ocr-fra \
     tesseract-ocr-deu \

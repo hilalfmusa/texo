@@ -3,30 +3,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Texo — Scan once. Read forever.</title>
+<title>Texo — Work with documents.</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
 [data-theme="light"]{
-  --bg:#F9F9F9;--surface:#FFFFFF;--surface2:#F2F2F7;
-  --ink:#0A0A0A;--muted:#6E6E73;--faint:#AEAEB2;
-  --border:#E5E5EA;--border2:#C7C7CC;
-  --blue:#0071E3;--blue-bg:#EBF3FE;
-  --green:#34C759;--green-bg:#E9F8EE;
-  --red:#FF3B30;--red-bg:#FFF1F0;
-  --nav-bg:rgba(249,249,249,0.88);
-  --toggle-track:#E5E5EA;
+  --bg:#F7F7F5;--surface:#FFFFFF;--surface2:#EFEFEC;
+  --ink:#111113;--muted:#6B6B70;--faint:#A8A8AD;
+  --border:#E5E5E3;--border2:#D0D0CC;
+  --accent:#635BFF;--accent-bg:#EDECFF;
+  --error:#D92D20;--error-bg:#FDECEA;
+  --nav-bg:rgba(247,247,245,0.88);
+  --toggle-track:#E5E5E3;
 }
 [data-theme="dark"]{
-  --bg:#000000;--surface:#1C1C1E;--surface2:#2C2C2E;
-  --ink:#FFFFFF;--muted:#8E8E93;--faint:#48484A;
-  --border:#38383A;--border2:#48484A;
-  --blue:#0A84FF;--blue-bg:#0A2540;
-  --green:#30D158;--green-bg:#0A2F1A;
-  --red:#FF453A;--red-bg:#2C0A0A;
-  --nav-bg:rgba(0,0,0,0.88);
-  --toggle-track:#38383A;
+  --bg:#0B0B0C;--surface:#141416;--surface2:#1E1E21;
+  --ink:#F5F5F7;--muted:#9A9AA0;--faint:#55555C;
+  --border:#2C2C30;--border2:#3A3A40;
+  --accent:#8B85FF;--accent-bg:#221F3D;
+  --error:#FF6B63;--error-bg:#341412;
+  --nav-bg:rgba(11,11,12,0.88);
+  --toggle-track:#2C2C30;
 }
 
 html{-webkit-font-smoothing:antialiased;}
@@ -41,7 +39,7 @@ nav{position:sticky;top:0;z-index:100;height:56px;padding:0 2rem;display:flex;al
 .logo-name{font-size:15px;font-weight:600;color:var(--ink);letter-spacing:-.4px;transition:color .3s ease;}
 
 .nav-right{display:flex;align-items:center;gap:16px;}
-.nav-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2.5s ease-in-out infinite;}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2.5s ease-in-out infinite;}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 .nav-status{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px;}
 
@@ -49,7 +47,7 @@ nav{position:sticky;top:0;z-index:100;height:56px;padding:0 2rem;display:flex;al
 .toggle-track{width:40px;height:22px;background:var(--toggle-track);border-radius:11px;position:relative;transition:background .3s ease;}
 .toggle-dot{width:18px;height:18px;background:#fff;border-radius:50%;position:absolute;top:2px;left:2px;transition:transform .3s cubic-bezier(.34,1.56,.64,1);box-shadow:0 1px 3px rgba(0,0,0,.2);}
 [data-theme="dark"] .toggle-dot{transform:translateX(18px);}
-[data-theme="dark"] .toggle-track{background:var(--blue);}
+[data-theme="dark"] .toggle-track{background:var(--accent);}
 .ti{font-size:14px;line-height:1;}
 .ti-sun{opacity:1;}
 .ti-moon{opacity:.4;}
@@ -62,70 +60,113 @@ main{flex:1;padding:2.5rem 1.5rem;max-width:860px;margin:0 auto;width:100%;}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .fade-up{animation:fadeUp .45s cubic-bezier(.25,.46,.45,.94) both;}
 
-.hero{text-align:center;padding:2rem 0 3rem;}
+.hero{text-align:center;padding:2rem 0 2.5rem;}
 .hero-chip{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--surface2);border-radius:20px;padding:4px 12px;margin-bottom:1.25rem;transition:background .3s ease;}
-.hero-chip-dot{width:5px;height:5px;border-radius:50%;background:var(--blue);}
+.hero-chip-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);}
 .hero-h1{font-size:44px;font-weight:600;letter-spacing:-1.8px;line-height:1.08;margin-bottom:1rem;transition:color .3s ease;}
-.hero-h1 em{font-style:normal;color:var(--blue);}
-.hero-sub{font-size:15px;color:var(--muted);line-height:1.65;max-width:400px;margin:0 auto;}
+.hero-h1 em{font-style:normal;color:var(--accent);}
+.hero-sub{font-size:15px;color:var(--muted);line-height:1.65;max-width:420px;margin:0 auto;}
 
 .notice{display:inline-flex;align-items:center;gap:7px;margin-top:1rem;font-size:12px;color:var(--muted);background:var(--surface2);border-radius:8px;padding:6px 12px;transition:background .3s ease;}
 .notice svg{width:13px;height:13px;stroke:var(--muted);fill:none;flex-shrink:0;}
 
+/* TOOLS */
+.tools{margin-top:2.5rem;}
+.tools-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);margin-bottom:.75rem;text-align:center;}
+.tools-row{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;}
+.tool-card{width:148px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:.9rem .9rem 1rem;text-align:left;transition:all .2s ease;cursor:default;}
+.tool-card.active{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg);cursor:pointer;}
+.tool-card.active:hover{transform:translateY(-1px);}
+.tool-card.soon{opacity:.6;}
+.tool-icon{width:28px;height:28px;border-radius:8px;background:var(--surface2);display:flex;align-items:center;justify-content:center;margin-bottom:.6rem;}
+.tool-card.active .tool-icon{background:var(--accent-bg);}
+.tool-icon svg{width:14px;height:14px;stroke:var(--muted);fill:none;stroke-width:1.6;}
+.tool-card.active .tool-icon svg{stroke:var(--accent);}
+.tool-name{font-size:12.5px;font-weight:600;letter-spacing:-.2px;margin-bottom:3px;}
+.tool-desc{font-size:11px;color:var(--muted);line-height:1.4;margin-bottom:.65rem;min-height:28px;}
+.tool-badge{display:inline-block;font-size:9.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:6px;background:var(--surface2);color:var(--muted);}
+.tool-badge.live{background:var(--accent-bg);color:var(--accent);}
+
 .drop{background:var(--surface);border:1.5px dashed var(--border2);border-radius:20px;padding:3.5rem 2rem;text-align:center;cursor:pointer;transition:all .25s ease;position:relative;overflow:hidden;}
-.drop::after{content:'';position:absolute;inset:0;background:var(--blue-bg);opacity:0;transition:opacity .25s ease;pointer-events:none;}
-.drop:hover,.drop.over{border-color:var(--blue);border-style:solid;transform:translateY(-2px);}
+.drop::after{content:'';position:absolute;inset:0;background:var(--accent-bg);opacity:0;transition:opacity .25s ease;pointer-events:none;}
+.drop:hover,.drop.over{border-color:var(--accent);border-style:solid;transform:translateY(-2px);}
 .drop:hover::after,.drop.over::after{opacity:1;}
 .drop>*{position:relative;z-index:1;}
 
 .drop-icon{width:60px;height:60px;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;transition:all .3s ease;}
-.drop:hover .drop-icon{background:var(--blue-bg);transform:scale(1.1);}
+.drop:hover .drop-icon{background:var(--accent-bg);transform:scale(1.1);}
 .drop-icon svg{width:24px;height:24px;stroke:var(--muted);fill:none;stroke-width:1.5;transition:stroke .25s ease;}
-.drop:hover .drop-icon svg{stroke:var(--blue);}
+.drop:hover .drop-icon svg{stroke:var(--accent);}
 .drop-h{font-size:17px;font-weight:500;letter-spacing:-.3px;margin-bottom:6px;}
 .drop-sub{font-size:14px;color:var(--muted);margin-bottom:1.5rem;}
-.drop-sub b{color:var(--blue);font-weight:500;}
+.drop-sub b{color:var(--accent);font-weight:500;}
 
+.pick-row{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;}
 .pick{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);border:none;border-radius:980px;padding:.7rem 1.5rem;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;transition:all .2s ease;}
 .pick:hover{opacity:.85;transform:scale(1.02);}
 .pick:active{transform:scale(.97);}
 .pick svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;}
+.pick.secondary{background:var(--surface);color:var(--ink);border:1px solid var(--border2);}
+.pick.secondary:hover{background:var(--surface2);opacity:1;}
 
 .pills{display:flex;gap:6px;justify-content:center;margin-top:1.25rem;flex-wrap:wrap;}
 .pill{font-size:10px;font-weight:600;letter-spacing:.05em;color:var(--faint);background:var(--surface2);border-radius:6px;padding:3px 8px;transition:background .3s ease;}
 
-.err-box{display:none;align-items:flex-start;gap:10px;background:var(--red-bg);border:.5px solid var(--red);border-radius:12px;padding:.9rem 1.1rem;margin-top:1rem;}
+.err-box{display:none;align-items:flex-start;gap:10px;background:var(--error-bg);border:.5px solid var(--error);border-radius:12px;padding:.9rem 1.1rem;margin-top:1rem;}
 .err-box.show{display:flex;animation:fadeUp .3s ease;}
-.err-box svg{width:16px;height:16px;stroke:var(--red);fill:none;flex-shrink:0;margin-top:1px;}
-.err-msg{font-size:13px;color:var(--red);line-height:1.45;}
+.err-box svg{width:16px;height:16px;stroke:var(--error);fill:none;flex-shrink:0;margin-top:1px;}
+.err-msg{font-size:13px;color:var(--error);line-height:1.45;}
+
+/* INSPECT */
+.inspect{display:none;background:var(--surface);border-radius:20px;border:.5px solid var(--border);padding:1.75rem;transition:background .3s ease,border-color .3s ease;}
+.inspect.show{display:block;animation:fadeUp .4s ease;}
+.inspect-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1.25rem;}
+.inspect-title{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
+.inspect-close{width:26px;height:26px;border-radius:50%;background:var(--surface2);border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;}
+.inspect-close svg{width:12px;height:12px;stroke:var(--muted);fill:none;stroke-width:2;}
+.inspect-close:hover{background:var(--border);}
+
+.file-row{display:flex;align-items:center;gap:12px;background:var(--surface2);border-radius:12px;padding:.8rem 1rem;margin-bottom:.6rem;transition:background .3s ease;}
+.file-thumb{width:34px;height:42px;background:var(--accent-bg);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.file-thumb svg{width:16px;height:16px;stroke:var(--accent);fill:none;}
+.file-info{flex:1;min-width:0;}
+.file-name{font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.file-meta{font-size:11px;color:var(--muted);margin-top:2px;}
+.file-remove{width:22px;height:22px;border-radius:50%;background:transparent;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;color:var(--faint);}
+.file-remove:hover{background:var(--border);color:var(--ink);}
+.file-remove svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2;}
+
+.file-stack{max-height:260px;overflow-y:auto;margin-bottom:.6rem;}
+
+.handwritten-toggle{display:none;align-items:center;gap:9px;font-size:12.5px;color:var(--ink);background:var(--surface2);border-radius:10px;padding:.65rem .9rem;margin-bottom:.75rem;cursor:pointer;transition:background .3s ease;}
+.handwritten-toggle input{accent-color:var(--accent);width:15px;height:15px;cursor:pointer;flex-shrink:0;}
+.hw-note{color:var(--muted);font-weight:400;}
+.cloud-disclosure{display:none;font-size:11.5px;color:var(--muted);line-height:1.5;padding:0 .2rem;margin-bottom:.75rem;}
+.add-more{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);background:none;border:none;cursor:pointer;padding:.4rem 0;margin-bottom:.75rem;}
+.add-more:hover{color:var(--ink);}
+.add-more svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;}
+
+.extract-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#fff;border:none;border-radius:980px;padding:.85rem 1.5rem;font-size:14px;font-weight:500;font-family:inherit;cursor:pointer;transition:all .2s ease;margin-top:.5rem;}
+.extract-btn:hover{opacity:.9;transform:scale(1.01);}
+.extract-btn:active{transform:scale(.98);}
+.extract-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;}
 
 /* PROCESSING */
 .proc{display:none;background:var(--surface);border-radius:20px;border:.5px solid var(--border);overflow:hidden;transition:background .3s ease,border-color .3s ease;}
 .proc.show{display:block;animation:fadeUp .4s ease;}
-
 .proc-top{padding:2.5rem 2.5rem 2rem;}
-.steps{display:flex;align-items:center;justify-content:center;margin-bottom:2.5rem;}
-.step{display:flex;flex-direction:column;align-items:center;gap:7px;}
-.step-line{width:52px;height:1px;background:var(--border2);transition:background .6s ease;}
-.step-line.done{background:var(--green);}
-.step-dot{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--border2);background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--faint);transition:all .4s cubic-bezier(.34,1.56,.64,1);}
-.step-dot.active{border-color:var(--blue);color:var(--blue);background:var(--blue-bg);box-shadow:0 0 0 4px rgba(0,113,227,.1);}
-.step-dot.done{border-color:var(--green);background:var(--green);color:#fff;border-width:0;}
-.step-lbl{font-size:10px;font-weight:500;color:var(--faint);letter-spacing:.02em;transition:color .3s ease;}
-.step-lbl.active{color:var(--blue);}
-.step-lbl.done{color:var(--green);}
 
 .proc-file{display:inline-flex;align-items:center;gap:12px;background:var(--surface2);border-radius:12px;padding:.8rem 1.2rem;margin-bottom:2rem;transition:background .3s ease;}
-.proc-thumb{width:34px;height:42px;background:var(--blue-bg);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-.proc-thumb svg{width:16px;height:16px;stroke:var(--blue);fill:none;}
+.proc-thumb{width:34px;height:42px;background:var(--accent-bg);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.proc-thumb svg{width:16px;height:16px;stroke:var(--accent);fill:none;}
 .proc-fname{font-size:13px;font-weight:500;color:var(--ink);}
 .proc-fsize{font-size:11px;color:var(--muted);margin-top:2px;}
 
 .prog-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
-.prog-status{font-size:13px;color:var(--muted);}
-.prog-num{font-size:13px;font-weight:600;color:var(--ink);}
-.prog-track{height:3px;background:var(--surface2);border-radius:10px;overflow:hidden;}
-.prog-fill{height:100%;background:var(--ink);border-radius:10px;width:0%;transition:width .7s cubic-bezier(.25,.46,.45,.94);}
+.prog-status{font-size:13px;color:var(--muted);transition:opacity .3s ease;}
+.prog-track{height:3px;background:var(--surface2);border-radius:10px;overflow:hidden;position:relative;}
+.prog-fill{position:absolute;top:0;left:-40%;height:100%;width:40%;background:var(--ink);border-radius:10px;animation:indet 1.4s ease-in-out infinite;}
+@keyframes indet{0%{left:-40%;}100%{left:100%;}}
 
 /* FACT TICKER */
 .fact-zone{border-top:.5px solid var(--border);padding:1.25rem 2.5rem;min-height:90px;display:flex;flex-direction:column;justify-content:center;transition:border-color .3s ease;}
@@ -133,10 +174,10 @@ main{flex:1;padding:2.5rem 1.5rem;max-width:860px;margin:0 auto;width:100%;}
 .fact-text{font-size:14px;color:var(--muted);line-height:1.6;font-weight:400;transition:opacity .4s ease;}
 .fact-text.fade{opacity:0;}
 
-.lang-pill{display:none;align-items:center;gap:7px;margin-top:1rem;padding:.55rem 1rem;background:var(--green-bg);border-radius:980px;width:fit-content;margin-left:auto;margin-right:auto;}
+.lang-pill{display:none;align-items:center;gap:7px;margin-top:1rem;padding:.55rem 1rem;background:var(--accent-bg);border-radius:980px;width:fit-content;}
 .lang-pill.show{display:flex;animation:fadeUp .3s ease;}
-.lang-pill svg{width:13px;height:13px;stroke:var(--green);fill:none;}
-.lang-pill span{font-size:12px;font-weight:500;color:var(--green);}
+.lang-pill svg{width:13px;height:13px;stroke:var(--accent);fill:none;}
+.lang-pill span{font-size:12px;font-weight:500;color:var(--accent);}
 
 /* RESULTS */
 .results{display:none;}
@@ -150,8 +191,8 @@ main{flex:1;padding:2.5rem 1.5rem;max-width:860px;margin:0 auto;width:100%;}
 .btn:hover{border-color:var(--ink);background:var(--ink);color:var(--bg);}
 .btn:active{transform:scale(.97);}
 .btn svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;}
-.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;}
-.btn.primary:hover{background:#005EC4;border-color:#005EC4;}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;}
+.btn.primary:hover{background:#514AD9;border-color:#514AD9;}
 
 .seg{display:flex;background:var(--surface2);border-radius:980px;padding:3px;width:fit-content;margin-bottom:1rem;transition:background .3s ease;}
 .seg-btn{padding:.38rem 1rem;font-size:12px;font-weight:500;font-family:inherit;border:none;background:transparent;color:var(--muted);cursor:pointer;border-radius:980px;transition:all .2s ease;}
@@ -160,12 +201,17 @@ main{flex:1;padding:2.5rem 1.5rem;max-width:860px;margin:0 auto;width:100%;}
 .out-card{background:var(--surface);border-radius:16px;border:.5px solid var(--border);overflow:hidden;transition:background .3s ease,border-color .3s ease;}
 .out-head{padding:.8rem 1.2rem;border-bottom:.5px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--surface2);transition:background .3s ease;}
 .out-lbl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);}
-.out-badge{font-size:10px;padding:3px 9px;border-radius:20px;font-weight:600;background:var(--green-bg);color:var(--green);}
+.out-badge{font-size:10px;padding:3px 9px;border-radius:20px;font-weight:600;background:var(--accent-bg);color:var(--accent);}
 .out-body{height:560px;overflow-y:auto;padding:1.5rem;}
 .out-body::-webkit-scrollbar{width:3px;}
 .out-body::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
 #out-text{font-family:'SF Mono','Courier New',monospace;font-size:12.5px;line-height:1.9;color:var(--ink);white-space:pre-wrap;word-break:break-word;transition:color .3s ease;}
 #out-raw{width:100%;height:100%;border:none;outline:none;resize:none;font-family:'SF Mono','Courier New',monospace;font-size:12px;line-height:1.8;color:var(--ink);background:transparent;display:none;}
+
+.batch-list{padding:.5rem;}
+.batch-row{display:flex;align-items:center;gap:10px;padding:.6rem .5rem;font-size:12.5px;color:var(--ink);border-bottom:.5px solid var(--border);}
+.batch-row:last-child{border-bottom:none;}
+.batch-row svg{width:13px;height:13px;stroke:var(--accent);fill:none;stroke-width:2;flex-shrink:0;}
 
 .toast-zone{position:fixed;bottom:1.75rem;left:50%;transform:translateX(-50%);z-index:999;pointer-events:none;}
 .toast{background:var(--ink);color:var(--bg);padding:.6rem 1.2rem;border-radius:980px;font-size:12px;font-weight:500;white-space:nowrap;opacity:0;transform:translateY(10px);transition:all .3s cubic-bezier(.34,1.56,.64,1);}
@@ -203,15 +249,19 @@ input[type="file"]{display:none;}
 
 <main>
 
-  <!-- UPLOAD -->
-  <div id="upload-view">
+  <!-- EMPTY -->
+  <div id="view-empty">
     <div class="hero fade-up">
-      <div class="hero-chip"><div class="hero-chip-dot"></div>Texo AI</div>
-      <h1 class="hero-h1">Scan once.<br><em>Read forever.</em></h1>
-      <p class="hero-sub">Drop any PDF or image. Get clean, structured text — tables, numbers, any language.</p>
+      <div class="hero-chip"><div class="hero-chip-dot"></div>Texo</div>
+      <h1 class="hero-h1">Work with <em>documents.</em></h1>
+      <p class="hero-sub">Extract, transform, and understand your files.</p>
       <div class="notice">
         <svg viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         First scan may take 1–3 minutes. Worth the wait.
+      </div>
+      <div class="notice" style="margin-top:.5rem;">
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Files are processed on our server and never stored after your session or sold. If you use handwritten mode, see the cloud-provider note below.
       </div>
     </div>
 
@@ -221,12 +271,18 @@ input[type="file"]{display:none;}
           <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
         </svg>
       </div>
-      <div class="drop-h">Drop your file here</div>
+      <div class="drop-h">Drop your files here</div>
       <div class="drop-sub">or <b>browse from your device</b></div>
-      <button class="pick" id="pick-btn">
-        <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-        Choose file
-      </button>
+      <div class="pick-row">
+        <button class="pick" id="pick-btn">
+          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          Choose files
+        </button>
+        <button class="pick secondary" id="camera-btn">
+          <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h3l1.5-2h7L17 7h3a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V8a1 1 0 011-1z"/><circle cx="12" cy="13" r="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Use camera
+        </button>
+      </div>
       <div class="pills">
         <span class="pill">PDF</span><span class="pill">JPG</span><span class="pill">PNG</span><span class="pill">WEBP</span><span class="pill">TIFF</span>
       </div>
@@ -236,21 +292,83 @@ input[type="file"]{display:none;}
       <svg viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
       <div class="err-msg" id="err-msg"></div>
     </div>
+
+    <div class="tools fade-up" style="animation-delay:.15s">
+      <div class="tools-label">Tools</div>
+      <div class="tools-row">
+        <div class="tool-card active" id="tool-extract" onclick="document.getElementById('drop').scrollIntoView({behavior:'smooth',block:'center'})">
+          <div class="tool-icon">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12h6m-6 4h6M9 8h1M5 3h10l4 4v13a1 1 0 01-1 1H5a1 1 0 01-1-1V4a1 1 0 011-1z"/></svg>
+          </div>
+          <div class="tool-name">Extract Text</div>
+          <div class="tool-desc">Pull clean text from PDFs & images</div>
+          <span class="tool-badge live">Live</span>
+        </div>
+        <div class="tool-card soon">
+          <div class="tool-icon">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v18M6 3a3 3 0 100 6 3 3 0 000-6zm0 12a3 3 0 100 6 3 3 0 000-6zm12-9L9 15"/></svg>
+          </div>
+          <div class="tool-name">Split PDF</div>
+          <div class="tool-desc">Break a PDF into separate pages</div>
+          <span class="tool-badge">Soon</span>
+        </div>
+        <div class="tool-card soon">
+          <div class="tool-icon">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14l6-6m0 0v4m0-4h-4m10-4l-6 6m0 0v-4m0 4h4M4 10l6 6m0 0v-4m0 4h-4m10 4l-6-6m0 0v4m0-4h4"/></svg>
+          </div>
+          <div class="tool-name">Compress</div>
+          <div class="tool-desc">Shrink file size, keep the quality</div>
+          <span class="tool-badge">Soon</span>
+        </div>
+        <div class="tool-card soon">
+          <div class="tool-icon">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14M4 4h16v16H4z"/></svg>
+          </div>
+          <div class="tool-name">Resize Image</div>
+          <div class="tool-desc">Adjust dimensions in seconds</div>
+          <span class="tool-badge">Soon</span>
+        </div>
+        <div class="tool-card soon">
+          <div class="tool-icon">
+            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M8 3v18m8-13v8M3 6a1 1 0 011-1h16a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1z"/></svg>
+          </div>
+          <div class="tool-name">Excel to PDF</div>
+          <div class="tool-desc">Convert spreadsheets to PDF</div>
+          <span class="tool-badge">Soon</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSPECT -->
+  <div class="inspect" id="view-inspect">
+    <div class="inspect-top">
+      <span class="inspect-title" id="inspect-title">1 file selected</span>
+      <button class="inspect-close" onclick="resetToEmpty()" aria-label="Cancel">
+        <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="file-stack" id="file-stack"></div>
+    <label class="handwritten-toggle" id="handwritten-toggle">
+      <input type="checkbox" id="handwritten-check">
+      <span>This is handwritten <span class="hw-note">— uses a separate model, first use may be slow</span></span>
+    </label>
+    <div class="cloud-disclosure" id="cloud-disclosure">
+      This mode may send your image to Gemini or Groq's free-tier API for better accuracy — their terms can allow using submitted prompts to improve their models. Falls back to local, private Tesseract OCR if those are unavailable.
+    </div>
+    <button class="add-more" id="add-more-btn">
+      <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+      Add more files
+    </button>
+    <button class="extract-btn" id="extract-btn" onclick="startExtract()">
+      <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      <span id="extract-btn-label">Extract Text</span>
+    </button>
   </div>
 
   <!-- PROCESSING -->
-  <div class="proc" id="proc-view">
+  <div class="proc" id="view-processing">
     <div class="proc-top">
-      <div class="steps">
-        <div class="step"><div class="step-dot" id="d1">1</div><div class="step-lbl" id="l1">Upload</div></div>
-        <div class="step-line" id="ln1"></div>
-        <div class="step"><div class="step-dot" id="d2">2</div><div class="step-lbl" id="l2">Scan</div></div>
-        <div class="step-line" id="ln2"></div>
-        <div class="step"><div class="step-dot" id="d3">3</div><div class="step-lbl" id="l3">Extract</div></div>
-        <div class="step-line" id="ln3"></div>
-        <div class="step"><div class="step-dot" id="d4">4</div><div class="step-lbl" id="l4">Done</div></div>
-      </div>
-
       <div class="proc-file">
         <div class="proc-thumb">
           <svg viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
@@ -262,10 +380,9 @@ input[type="file"]{display:none;}
       </div>
 
       <div class="prog-row">
-        <span class="prog-status" id="prog-status">Starting…</span>
-        <span class="prog-num" id="prog-num">0%</span>
+        <span class="prog-status" id="proc-status">Reading document…</span>
       </div>
-      <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+      <div class="prog-track"><div class="prog-fill"></div></div>
 
       <div class="lang-pill" id="lang-pill">
         <svg viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 21l5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 016-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 01-3.827-5.802"/></svg>
@@ -281,38 +398,40 @@ input[type="file"]{display:none;}
   </div>
 
   <!-- RESULTS -->
-  <div class="results" id="res-view">
+  <div class="results" id="view-result">
     <div class="res-top">
       <div>
         <div class="res-name" id="res-name"></div>
         <div class="res-meta" id="res-meta"></div>
       </div>
-      <div class="res-btns">
-        <button class="btn" onclick="newFile()">
-          <svg viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>New file
-        </button>
-        <button class="btn" onclick="doCopy()">
-          <svg viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>Copy
-        </button>
-        <button class="btn primary" onclick="doDownload()">
-          <svg viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>Download
-        </button>
+      <div class="res-btns" id="res-btns"></div>
+    </div>
+
+    <div id="res-single-block">
+      <div class="seg">
+        <button class="seg-btn on" onclick="setView('clean')" id="vb-clean">Formatted</button>
+        <button class="seg-btn" onclick="setView('raw')" id="vb-raw">Raw</button>
+      </div>
+
+      <div class="out-card">
+        <div class="out-head">
+          <span class="out-lbl" id="out-lbl">Extracted text</span>
+          <span class="out-badge">Texo</span>
+        </div>
+        <div class="out-body">
+          <pre id="out-text"></pre>
+          <textarea id="out-raw" spellcheck="false"></textarea>
+        </div>
       </div>
     </div>
 
-    <div class="seg">
-      <button class="seg-btn on" onclick="setView('clean')" id="vb-clean">Formatted</button>
-      <button class="seg-btn" onclick="setView('raw')" id="vb-raw">Raw</button>
-    </div>
-
-    <div class="out-card">
-      <div class="out-head">
-        <span class="out-lbl" id="out-lbl">Extracted text</span>
-        <span class="out-badge">Texo AI</span>
-      </div>
-      <div class="out-body">
-        <pre id="out-text"></pre>
-        <textarea id="out-raw" spellcheck="false"></textarea>
+    <div id="res-batch-block" style="display:none;">
+      <div class="out-card">
+        <div class="out-head">
+          <span class="out-lbl">Included in this ZIP</span>
+          <span class="out-badge">Texo</span>
+        </div>
+        <div class="batch-list" id="batch-file-list"></div>
       </div>
     </div>
   </div>
@@ -326,11 +445,12 @@ input[type="file"]{display:none;}
       <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
       github.com/hilalfmusa
     </a>
-    <span class="footer-link" style="cursor:default;">Processing is local · Nothing stored</span>
+    <span class="footer-link" style="cursor:default;">Processed on our own servers · Never sold · Not stored after your session</span>
   </div>
 </footer>
 
-<input type="file" id="file-input" accept=".pdf,.jpg,.jpeg,.png,.webp,.tiff,.bmp">
+<input type="file" id="file-input" accept=".pdf,.jpg,.jpeg,.png,.webp,.tiff,.bmp" multiple>
+<input type="file" id="camera-input" accept="image/*" capture="environment">
 <div class="toast-zone"><div class="toast" id="toast"></div></div>
 
 <script>
@@ -344,10 +464,9 @@ const FACTS = [
   "If you printed all the text on the internet, it would take roughly 305 billion pages.",
   "The average person reads 238 words per minute. Texo processes thousands per second.",
   "\"Patience is not the ability to wait, but how you act while you're waiting.\" — Joyce Meyer",
-  "Tesseract, the engine powering Texo, was originally developed by HP in the 1980s.",
+  "Modern OCR engines can read over 100 languages and scripts without retraining.",
   "Arabic is written right to left. Texo handles that — and 100 other scripts — without breaking a sweat.",
   "The oldest known written document is a Sumerian clay tablet from around 3100 BC.",
-  "Google sponsored Tesseract's development for 10 years — then opened it to the world for free.",
   "\"The secret of getting ahead is getting started.\" — Mark Twain",
   "A PDF can contain invisible text layers. Texo ignores the invisible and extracts the real.",
   "Every language uses a different character set. Hindi alone has 46 primary characters.",
@@ -387,66 +506,131 @@ function toggleTheme() {
   localStorage.setItem('texo-theme', next);
 }
 
+const ALLOWED_EXT = ['pdf','jpg','jpeg','png','webp','tiff','tif','bmp'];
+function extOf(name) { return (name.split('.').pop() || '').toLowerCase(); }
+function typeOf(name) { const e = extOf(name); return e === 'jpeg' ? 'JPG' : (e.toUpperCase() || 'FILE'); }
+function filterValid(fileArr) { return fileArr.filter(f => ALLOWED_EXT.includes(extOf(f.name))); }
+
+function bytes(b) {
+  if (b < 1024) return b + 'B';
+  if (b < 1048576) return (b / 1024).toFixed(1) + 'KB';
+  return (b / 1048576).toFixed(1) + 'MB';
+}
+
 const fi = document.getElementById('file-input');
+const cameraInput = document.getElementById('camera-input');
 const drop = document.getElementById('drop');
 
 document.getElementById('pick-btn').addEventListener('click', e => { e.stopPropagation(); fi.click(); });
+document.getElementById('camera-btn').addEventListener('click', e => { e.stopPropagation(); cameraInput.click(); });
 drop.addEventListener('click', () => fi.click());
-fi.addEventListener('change', e => { if(e.target.files[0]) process(e.target.files[0]); });
+document.getElementById('add-more-btn').addEventListener('click', () => fi.click());
+
+fi.addEventListener('change', e => {
+  const appending = document.getElementById('view-inspect').classList.contains('show');
+  handleFiles(Array.from(e.target.files), appending);
+  fi.value = '';
+});
+cameraInput.addEventListener('change', e => {
+  const appending = document.getElementById('view-inspect').classList.contains('show');
+  handleFiles(Array.from(e.target.files), appending);
+  cameraInput.value = '';
+});
 drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
 drop.addEventListener('dragleave', () => drop.classList.remove('over'));
 drop.addEventListener('drop', e => {
   e.preventDefault(); drop.classList.remove('over');
-  if(e.dataTransfer.files[0]) process(e.dataTransfer.files[0]);
+  handleFiles(Array.from(e.dataTransfer.files), false);
 });
 
-let fileName='', fullText='', view='clean', timer=null;
+let selectedFiles = [];
+let fullText = '', fileName = '', view = 'clean';
+let batchBlobUrl = null, batchZipName = 'texo_batch_results.zip';
+
+function handleFiles(files, appending) {
+  const valid = filterValid(files);
+  if (!valid.length) {
+    showErr('Unsupported file type. Try PDF, JPG, PNG, WEBP, TIFF or BMP.');
+    return;
+  }
+  selectedFiles = appending ? selectedFiles.concat(valid) : valid;
+  renderInspect();
+  showView('inspect');
+}
+
+function removeFile(idx) {
+  selectedFiles.splice(idx, 1);
+  if (!selectedFiles.length) { resetToEmpty(); return; }
+  renderInspect();
+}
+
+function renderInspect() {
+  const n = selectedFiles.length;
+  document.getElementById('inspect-title').textContent = n === 1 ? '1 file selected' : n + ' files selected';
+  document.getElementById('extract-btn-label').textContent = n === 1 ? 'Extract Text' : `Extract All (${n})`;
+  document.getElementById('add-more-btn').style.display = 'inline-flex';
+
+  const hwToggle = document.getElementById('handwritten-toggle');
+  const hwCheck = document.getElementById('handwritten-check');
+  const showHw = n === 1 && typeOf(selectedFiles[0].name) !== 'PDF';
+  hwToggle.style.display = showHw ? 'flex' : 'none';
+  document.getElementById('cloud-disclosure').style.display = showHw ? 'block' : 'none';
+  if (!showHw) hwCheck.checked = false;
+
+  const stack = document.getElementById('file-stack');
+  stack.innerHTML = selectedFiles.map((f, i) => `
+    <div class="file-row">
+      <div class="file-thumb">
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+      </div>
+      <div class="file-info">
+        <div class="file-name">${escapeHtml(f.name)}</div>
+        <div class="file-meta">${typeOf(f.name)} · ${bytes(f.size)}</div>
+      </div>
+      <button class="file-remove" onclick="removeFile(${i})" aria-label="Remove">
+        <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  `).join('');
+}
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
 
 function showView(v) {
-  document.getElementById('upload-view').style.display = v==='upload' ? 'block' : 'none';
-  const proc = document.getElementById('proc-view');
-  const res = document.getElementById('res-view');
-  if(v==='proc') { proc.style.display='block'; proc.classList.add('show'); res.style.display='none'; }
-  else if(v==='res') { proc.style.display='none'; res.style.display='block'; res.classList.add('show'); }
-  else { proc.style.display='none'; res.style.display='none'; }
+  const map = { empty: 'view-empty', inspect: 'view-inspect', processing: 'view-processing', result: 'view-result' };
+  Object.entries(map).forEach(([key, id]) => {
+    const el = document.getElementById(id);
+    if (key === v) { el.style.display = 'block'; el.classList.add('show'); }
+    else { el.style.display = 'none'; el.classList.remove('show'); }
+  });
 }
 
-function setStep(n) {
-  for(let i=1;i<=4;i++) {
-    const d=document.getElementById('d'+i), l=document.getElementById('l'+i);
-    if(i<n){d.className='step-dot done';d.textContent='✓';l.className='step-lbl done';}
-    else if(i===n){d.className='step-dot active';d.textContent=i;l.className='step-lbl active';}
-    else{d.className='step-dot';d.textContent=i;l.className='step-lbl';}
-    if(i<4) document.getElementById('ln'+i).className='step-line'+(i<n?' done':'');
-  }
+function resetToEmpty() {
+  selectedFiles = [];
+  document.getElementById('err-box').classList.remove('show');
+  document.getElementById('nav-status').textContent = 'Ready';
+  showView('empty');
 }
 
-function setProgress(pct, status) {
-  document.getElementById('prog-fill').style.width=pct+'%';
-  document.getElementById('prog-num').textContent=Math.round(pct)+'%';
-  if(status) document.getElementById('prog-status').textContent=status;
+const SINGLE_PHASES = ['Reading document…', 'Detecting structure…', 'Extracting text…', 'Finishing up…'];
+const HANDWRITTEN_PHASES = ['Preparing handwriting model…', 'Reading handwriting…', 'Finishing up…'];
+const BATCH_PHASES = ['Uploading files…', 'Reading documents…', 'Extracting text…', 'Packaging ZIP…'];
+let phaseTimer = null;
+
+function startPhases(phases) {
+  let idx = 0;
+  const el = document.getElementById('proc-status');
+  el.textContent = phases[0];
+  phaseTimer = setInterval(() => {
+    idx = (idx + 1) % phases.length;
+    el.style.opacity = 0;
+    setTimeout(() => { el.textContent = phases[idx]; el.style.opacity = 1; }, 200);
+  }, 2600);
 }
 
-function startTimer() {
-  let p=8; setStep(2); setProgress(8,'Reading your document…');
-  timer = setInterval(()=>{
-    if(p<88){
-      p+=0.35;
-      if(p<25) setProgress(p,'Scanning pages…');
-      else if(p<50) setProgress(p,'Detecting tables…');
-      else if(p<70) setProgress(p,'Extracting text…');
-      else setProgress(p,'Almost there…');
-    }
-  }, 800);
-}
-
-function stopTimer() { clearInterval(timer); setStep(4); setProgress(100,'Done'); }
-
-function bytes(b) {
-  if(b<1024) return b+'B';
-  if(b<1048576) return (b/1024).toFixed(1)+'KB';
-  return (b/1048576).toFixed(1)+'MB';
-}
+function stopPhases() { clearInterval(phaseTimer); }
 
 function cleanText(raw) {
   return raw
@@ -467,99 +651,183 @@ function cleanText(raw) {
 function detectLangs(text) {
   const langs=[];
   if(/[a-zA-Z]/.test(text)) langs.push('English');
-  if(/[\u0900-\u097F]/.test(text)) langs.push('Hindi');
-  if(/[\u0600-\u06FF]/.test(text)) langs.push('Arabic');
-  if(/[\u4e00-\u9fff]/.test(text)) langs.push('Chinese');
-  if(/[\u0400-\u04FF]/.test(text)) langs.push('Russian');
-  if(/[\u3040-\u309F\u30A0-\u30FF]/.test(text)) langs.push('Japanese');
-  if(/[\uAC00-\uD7AF]/.test(text)) langs.push('Korean');
+  if(/[ऀ-ॿ]/.test(text)) langs.push('Hindi');
+  if(/[؀-ۿ]/.test(text)) langs.push('Arabic');
+  if(/[一-鿿]/.test(text)) langs.push('Chinese');
+  if(/[Ѐ-ӿ]/.test(text)) langs.push('Russian');
+  if(/[぀-ゟ゠-ヿ]/.test(text)) langs.push('Japanese');
+  if(/[가-힯]/.test(text)) langs.push('Korean');
   return langs.length ? langs : ['English'];
 }
 
-async function process(file) {
+function startExtract() {
+  if (selectedFiles.length === 1) singleExtract(selectedFiles[0]);
+  else batchExtract(selectedFiles);
+}
+
+function enterProcessing(label, phases) {
   document.getElementById('err-box').classList.remove('show');
   document.getElementById('lang-pill').classList.remove('show');
-  fileName=file.name; fullText='';
-
-  showView('proc');
-  document.getElementById('proc-fname').textContent=file.name;
-  document.getElementById('proc-fsize').textContent=bytes(file.size);
-  document.getElementById('nav-status').textContent='Processing…';
-  setStep(1); setProgress(4,'Uploading…');
-  startTimer();
+  document.getElementById('proc-fname').textContent = label;
+  document.getElementById('nav-status').textContent = 'Processing…';
+  showView('processing');
+  startPhases(phases);
   startFacts();
+}
 
-  const fd=new FormData(); fd.append('file',file);
+async function singleExtract(file) {
+  fileName = file.name; fullText = '';
+  const handwritten = document.getElementById('handwritten-toggle').style.display !== 'none'
+    && document.getElementById('handwritten-check').checked;
+  document.getElementById('proc-fsize').textContent = bytes(file.size);
+  enterProcessing(file.name, handwritten ? HANDWRITTEN_PHASES : SINGLE_PHASES);
+
+  const fd = new FormData(); fd.append('file', file);
+  if (handwritten) fd.append('handwritten', 'true');
   try {
-    const res=await fetch('/process',{method:'POST',body:fd});
-    const data=await res.json();
-    stopTimer(); stopFacts();
-    if(data.error){showErr(data.error);return;}
+    const res = await fetch('/process', { method: 'POST', body: fd });
+    const data = await res.json();
+    stopPhases(); stopFacts();
+    if (data.error) { showErr(data.error); return; }
 
-    const raw=data.full_markdown||(data.pages&&data.pages[0]&&data.pages[0].text)||'';
-    fullText=cleanText(raw);
+    const raw = data.full_markdown || (data.pages && data.pages[0] && data.pages[0].text) || '';
+    fullText = cleanText(raw);
 
-    const langs=detectLangs(raw);
-    document.getElementById('lang-text').textContent='Detected: '+langs.join(' · ');
+    const langs = detectLangs(raw);
+    document.getElementById('lang-text').textContent = 'Detected: ' + langs.join(' · ');
     document.getElementById('lang-pill').classList.add('show');
 
-    document.getElementById('res-name').textContent=fileName;
-    document.getElementById('res-meta').textContent=(data.total_pages||1)+' page'+(data.total_pages>1?'s':'')+' · '+langs.join(', ')+' · Texo AI';
-    document.getElementById('out-text').textContent=fullText;
-    document.getElementById('out-raw').value=raw;
-    document.getElementById('nav-status').textContent='Ready';
+    const ENGINE_LABELS = {
+      gemini: 'Gemini (cloud)',
+      groq: 'Groq (cloud)',
+      tesseract: 'Tesseract (local)',
+      paddleocr: 'PaddleOCR (local)',
+    };
+    const method = data.pages && data.pages[0] && data.pages[0].method;
+    const engine = ENGINE_LABELS[method] || 'Texo';
+    document.getElementById('res-single-block').style.display = 'block';
+    document.getElementById('res-batch-block').style.display = 'none';
+    document.getElementById('res-name').textContent = fileName;
+    let meta = (data.total_pages || 1) + ' page' + (data.total_pages > 1 ? 's' : '') + ' · ' + langs.join(', ') + ' · ' + engine;
+    if (data.cloud_used) meta += ' · prompt may be used by provider to improve their model';
+    document.getElementById('res-meta').textContent = meta;
+    document.getElementById('res-btns').innerHTML = `
+      <button class="btn" onclick="resetToEmpty()">
+        <svg viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>New file
+      </button>
+      <button class="btn" onclick="doCopy()">
+        <svg viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>Copy
+      </button>
+      <button class="btn primary" onclick="doDownload()">
+        <svg viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>Download
+      </button>`;
+    document.getElementById('out-text').textContent = fullText;
+    document.getElementById('out-raw').value = raw;
+    setView('clean');
+    document.getElementById('nav-status').textContent = 'Ready';
 
-    setTimeout(()=>showView('res'), 700);
-  } catch(e) { stopTimer(); stopFacts(); showErr('Something went wrong — '+e.message); }
+    setTimeout(() => showView('result'), 500);
+  } catch (e) {
+    stopPhases(); stopFacts();
+    showErr('Something went wrong — ' + e.message);
+  }
+}
+
+async function batchExtract(files) {
+  enterProcessing(files.length + ' files', BATCH_PHASES);
+
+  const fd = new FormData();
+  files.forEach(f => fd.append('files', f));
+
+  try {
+    const res = await fetch('/process-batch', { method: 'POST', body: fd });
+    stopPhases(); stopFacts();
+
+    if (!res.ok) {
+      let msg = 'Batch processing failed';
+      try { const data = await res.json(); msg = data.error || msg; } catch (_) {}
+      showErr(msg);
+      return;
+    }
+
+    const blob = await res.blob();
+    if (batchBlobUrl) URL.revokeObjectURL(batchBlobUrl);
+    batchBlobUrl = URL.createObjectURL(blob);
+
+    triggerBatchDownload();
+
+    document.getElementById('res-single-block').style.display = 'none';
+    document.getElementById('res-batch-block').style.display = 'block';
+    document.getElementById('res-name').textContent = files.length + ' files ready';
+    document.getElementById('res-meta').textContent = 'Downloaded as ' + batchZipName;
+    document.getElementById('res-btns').innerHTML = `
+      <button class="btn" onclick="resetToEmpty()">
+        <svg viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>New files
+      </button>
+      <button class="btn primary" onclick="triggerBatchDownload()">
+        <svg viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>Download again
+      </button>`;
+
+    document.getElementById('batch-file-list').innerHTML = files.map(f => `
+      <div class="batch-row">
+        <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        ${escapeHtml(f.name)}
+      </div>
+    `).join('');
+
+    document.getElementById('nav-status').textContent = 'Ready';
+    setTimeout(() => showView('result'), 500);
+  } catch (e) {
+    stopPhases(); stopFacts();
+    showErr('Something went wrong — ' + e.message);
+  }
+}
+
+function triggerBatchDownload() {
+  if (!batchBlobUrl) return;
+  const a = document.createElement('a');
+  a.href = batchBlobUrl;
+  a.download = batchZipName;
+  a.click();
+  toast('Downloaded');
 }
 
 function setView(v) {
-  view=v;
-  document.getElementById('vb-clean').className='seg-btn'+(v==='clean'?' on':'');
-  document.getElementById('vb-raw').className='seg-btn'+(v==='raw'?' on':'');
-  document.getElementById('out-text').style.display=v==='clean'?'block':'none';
-  document.getElementById('out-raw').style.display=v==='raw'?'block':'none';
-  document.getElementById('out-lbl').textContent=v==='clean'?'Extracted text':'Raw output';
+  view = v;
+  document.getElementById('vb-clean').className = 'seg-btn' + (v === 'clean' ? ' on' : '');
+  document.getElementById('vb-raw').className = 'seg-btn' + (v === 'raw' ? ' on' : '');
+  document.getElementById('out-text').style.display = v === 'clean' ? 'block' : 'none';
+  document.getElementById('out-raw').style.display = v === 'raw' ? 'block' : 'none';
+  document.getElementById('out-lbl').textContent = v === 'clean' ? 'Extracted text' : 'Raw output';
 }
 
-function doCopy(){
-  const t=view==='raw'?document.getElementById('out-raw').value:fullText;
-  navigator.clipboard.writeText(t).then(()=>toast('Copied'));
+function doCopy() {
+  const t = view === 'raw' ? document.getElementById('out-raw').value : fullText;
+  navigator.clipboard.writeText(t).then(() => toast('Copied'));
 }
 
-function doDownload(){
-  const blob=new Blob([fullText],{type:'text/plain'});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download=fileName.replace(/\.[^.]+$/,'')+'_texo.txt';
+function doDownload() {
+  const blob = new Blob([fullText], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = fileName.replace(/\.[^.]+$/, '') + '_texo.txt';
   a.click(); toast('Downloaded');
 }
 
-function newFile(){
-  fi.value=''; fullText=''; fileName='';
-  document.getElementById('out-text').textContent='';
-  document.getElementById('out-raw').value='';
-  document.getElementById('err-box').classList.remove('show');
-  document.getElementById('lang-pill').classList.remove('show');
-  document.getElementById('nav-status').textContent='Ready';
-  showView('upload');
-}
-
-function showErr(msg){
-  document.getElementById('err-msg').textContent=msg;
+function showErr(msg) {
+  document.getElementById('err-msg').textContent = msg;
   document.getElementById('err-box').classList.add('show');
-  document.getElementById('nav-status').textContent='Ready';
-  showView('upload');
+  document.getElementById('nav-status').textContent = 'Ready';
+  showView('empty');
 }
 
-function toast(msg){
-  const t=document.getElementById('toast');
-  t.textContent=msg; t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),2000);
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
 }
 
-showView('upload');
-document.getElementById('nav-status').textContent=navigator.hardwareConcurrency+' cores · Local';
+showView('empty');
 </script>
 </body>
 </html>

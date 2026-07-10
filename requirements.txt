@@ -1,6 +1,11 @@
 flask
 docling
+pypdf
 pytesseract
+requests
 pillow
 pdf2image
+numpy
 rapidocr-onnxruntime
+paddleocr
+paddlepaddle
